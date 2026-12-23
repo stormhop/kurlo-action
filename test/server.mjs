@@ -12,8 +12,9 @@ export function startServer(port = 0) {
       response.end(JSON.stringify(body));
     };
     if (url.pathname === '/health') return answer(200, { status: 'ok' });
-    if (url.pathname === '/signed') return answer(url.searchParams.get('key') === ACCESS_KEY ? 200 : 401);
-    if (url.pathname === '/crash') return answer(500);
+    if (url.pathname === '/products') return answer(url.searchParams.get('key') === ACCESS_KEY ? 200 : 401);
+    if (url.pathname === '/orders/1042/refund') return answer(500);
+    if (url.pathname === '/orders/1042') return answer(200, { id: 1042, total: '49.90' });
     if (!url.pathname.startsWith('/repos/')) return answer(404);
     if (request.headers.authorization !== 'Bearer writer') return answer(403);
     let body = '';

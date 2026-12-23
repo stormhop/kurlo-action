@@ -1,0 +1,11 @@
+version: 1
+collection:
+  id: col-orders
+  workspaceId: ws-shop
+  name: Orders
+  filesystemName: Orders
+  requestOrder:
+    - req-refund-order
+    - req-get-order
+  defaults:
+    settings: {}

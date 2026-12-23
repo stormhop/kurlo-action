@@ -55,7 +55,7 @@ async function runAction(name, inputs, { event = {}, env = {} } = {}) {
 const pull = { pull_request: { number: 5, head: { sha: 'b'.repeat(40), repo: { full_name: 'shop/api' } }, base: { repo: { full_name: 'shop/api' } } } };
 
 test('passes and writes the summary, outputs and reports', { skip }, async () => {
-  const run = await runAction('healthy', { collection: 'Healthy' });
+  const run = await runAction('healthy', { collection: 'Catalog' });
   assert.equal(run.status, 0, run.log);
   assert.match(run.summary, /API tests passed/);
   assert.match(run.summary, /2 of 2 requests passed · 2 of 2 checks passed/);
@@ -66,17 +66,17 @@ test('passes and writes the summary, outputs and reports', { skip }, async () =>
 });
 
 test('fails on a 500 and a failed check, and points at the files', { skip }, async () => {
-  const run = await runAction('broken', { collection: 'Broken' });
-  const requests = 'test/workspace/workspaces/Shop/collections/Broken/requests';
+  const run = await runAction('broken', { collection: 'Orders' });
+  const requests = 'test/workspace/workspaces/Shop/collections/Orders/requests';
   assert.equal(run.status, 1, run.log);
-  assert.ok(run.log.includes(`::error title=GET Crash,file=${requests}/GET-1-crash.yml,line=12::500 Internal Server Error`), run.log);
-  assert.ok(run.log.includes(`file=${requests}/GET-2-wrong.yml,line=19::has | an @order`), run.log);
+  assert.ok(run.log.includes(`::error title=POST Refund order,file=${requests}/POST-1-refund-order.yml,line=12::500 Internal Server Error`), run.log);
+  assert.ok(run.log.includes(`file=${requests}/GET-2-get-order.yml,line=19::total is a number`), run.log);
   assert.match(run.summary, /API tests failed/);
-  assert.ok(run.summary.includes(`https://github.test/shop/api/blob/${'a'.repeat(40)}/${requests}/GET-1-crash.yml`));
+  assert.ok(run.summary.includes(`https://github.test/shop/api/blob/${'a'.repeat(40)}/${requests}/POST-1-refund-order.yml`));
 });
 
 test('keeps secrets out of everything it writes', { skip }, async () => {
-  const run = await runAction('secrets', { collection: 'Broken' });
+  const run = await runAction('secrets', { collection: 'Orders' });
   const written = [run.summary, run.output, ...run.reports.map(file => readFileSync(file, 'utf8'))].join('\n');
   for (const form of [ACCESS_KEY, encodeURIComponent(ACCESS_KEY), encodeURIComponent(ACCESS_KEY).replaceAll('%20', '+'), 'k3y']) assert.ok(!written.includes(form), form);
   assert.ok(written.includes('[secret]'));
@@ -85,14 +85,14 @@ test('keeps secrets out of everything it writes', { skip }, async () => {
 });
 
 test('does not run workflow commands printed by a script', { skip }, async () => {
-  const { log } = await runAction('commands', { collection: 'Broken', args: '--verbose' });
+  const { log } = await runAction('commands', { collection: 'Orders', args: '--verbose' });
   const stop = /::stop-commands::(\S+)/.exec(log);
   const printed = log.indexOf('::warning::printed by a script');
   assert.ok(printed > stop.index && printed < log.indexOf(`::${stop[1]}::`, stop.index + stop[0].length), log);
 });
 
 test('stops at the first failure with fail-fast', { skip }, async () => {
-  const run = await runAction('fast', { collection: 'Broken', 'fail-fast': 'true' });
+  const run = await runAction('fast', { collection: 'Orders', 'fail-fast': 'true' });
   assert.equal(run.status, 1);
   assert.match(run.summary, /0 of 1 request passed/);
 });
@@ -108,10 +108,10 @@ test('explains a setup problem', { skip }, async () => {
 test('writes one pull request comment and updates it', { skip }, async () => {
   api.comments.length = 0;
   api.comments.push({ id: 1, user: { type: 'User' }, body: 'looks good' });
-  await runAction('comment-1', { collection: 'Broken', comment: 'true' }, { event: pull });
+  await runAction('comment-1', { collection: 'Orders', comment: 'true' }, { event: pull });
   assert.equal(api.comments.length, 2);
   assert.match(api.comments[1].body, /API tests failed[\s\S]*actions\/runs\/7\) · bbbbbbb/);
-  await runAction('comment-2', { collection: 'Broken', comment: 'true', 'fail-fast': 'true' }, { event: pull });
+  await runAction('comment-2', { collection: 'Orders', comment: 'true', 'fail-fast': 'true' }, { event: pull });
   assert.equal(api.comments.length, 2);
   assert.match(api.comments[1].body, /0 of 1 request passed/);
   assert.equal(api.comments[0].body, 'looks good');
@@ -120,7 +120,7 @@ test('writes one pull request comment and updates it', { skip }, async () => {
 test('a fork without permissions still gets the summary', { skip }, async () => {
   const fork = structuredClone(pull);
   fork.pull_request.head.repo.full_name = 'someone/api';
-  const run = await runAction('fork', { collection: 'Healthy', comment: 'true', token: 'reader', secrets: 'accessKey=' }, { event: fork });
+  const run = await runAction('fork', { collection: 'Catalog', comment: 'true', token: 'reader', secrets: 'accessKey=' }, { event: fork });
   assert.equal(run.status, 1);
   assert.match(run.log, /::warning::No value for accessKey\. GitHub does not pass secrets/);
   assert.match(run.log, /::warning::Could not write the pull request comment \(GitHub answered 403\)\. Pull requests from forks/);

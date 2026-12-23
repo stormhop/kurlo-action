@@ -1,0 +1,20 @@
+version: 1
+request:
+  id: req-get-order
+  name: Get order
+  filesystemName: GET-2-get-order
+  requestType: http
+  isDraft: false
+  collectionId: col-orders
+  collection: Orders
+  folderPath: []
+  method: GET
+  url: "{{baseUrl}}/orders/1042?key={{accessKey}}"
+  auth:
+    type: none
+  bodyType: none
+  bodyContent: ""
+  testScriptJs: |
+    console.log("::warning::printed by a script")
+    pm.test("total is a number", () => pm.expect(pm.response.json().total).to.be.a("number"))
+  settings: {}

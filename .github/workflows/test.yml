@@ -49,7 +49,7 @@ jobs:
         with:
           workspace: test/workspace
           environment: CI
-          collection: Healthy
+          collection: Catalog
           secrets: |
             accessKey=k3y/with&odd "chars"
       - name: Run the action on a broken API
@@ -59,7 +59,9 @@ jobs:
         with:
           workspace: test/workspace
           environment: CI
-          collection: Broken
+          collection: Orders
+          secrets: |
+            accessKey=k3y/with&odd "chars"
       - name: Check the outcomes
         env:
           PASSED: ${{ steps.healthy.outputs.passed }}

@@ -1,15 +1,15 @@
 version: 1
 request:
-  id: req-signed
-  name: Signed
-  filesystemName: GET-2-signed
+  id: req-products
+  name: List products
+  filesystemName: GET-2-products
   requestType: http
   isDraft: false
-  collectionId: col-healthy
-  collection: Healthy
+  collectionId: col-catalog
+  collection: Catalog
   folderPath: []
   method: GET
-  url: "{{baseUrl}}/signed?key={{accessKey}}"
+  url: "{{baseUrl}}/products?key={{accessKey}}"
   auth:
     type: none
   bodyType: none

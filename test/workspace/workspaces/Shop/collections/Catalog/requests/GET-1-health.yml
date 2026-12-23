@@ -5,8 +5,8 @@ request:
   filesystemName: GET-1-health
   requestType: http
   isDraft: false
-  collectionId: col-healthy
-  collection: Healthy
+  collectionId: col-catalog
+  collection: Catalog
   folderPath: []
   method: GET
   url: "{{baseUrl}}/health"

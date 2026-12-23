@@ -1,0 +1,17 @@
+version: 1
+request:
+  id: req-refund-order
+  name: Refund order
+  filesystemName: POST-1-refund-order
+  requestType: http
+  isDraft: false
+  collectionId: col-orders
+  collection: Orders
+  folderPath: []
+  method: POST
+  url: "{{baseUrl}}/orders/1042/refund?key={{accessKey}}"
+  auth:
+    type: none
+  bodyType: none
+  bodyContent: ""
+  settings: {}

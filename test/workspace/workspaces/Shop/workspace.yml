@@ -4,5 +4,5 @@ workspace:
   name: Shop
   filesystemName: Shop
   collectionOrder:
-    - col-healthy
-    - col-broken
+    - col-catalog
+    - col-orders

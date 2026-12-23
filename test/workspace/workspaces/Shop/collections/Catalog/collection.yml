@@ -1,11 +1,11 @@
 version: 1
 collection:
-  id: col-healthy
+  id: col-catalog
   workspaceId: ws-shop
-  name: Healthy
-  filesystemName: Healthy
+  name: Catalog
+  filesystemName: Catalog
   requestOrder:
     - req-health
-    - req-signed
+    - req-products
   defaults:
     settings: {}
