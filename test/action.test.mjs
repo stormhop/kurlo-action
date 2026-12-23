@@ -95,6 +95,7 @@ test('stops at the first failure with fail-fast', { skip }, async () => {
   const run = await runAction('fast', { collection: 'Orders', 'fail-fast': 'true' });
   assert.equal(run.status, 1);
   assert.match(run.summary, /0 of 1 request passed/);
+  assert.match(run.summary, /POST Refund order/);
 });
 
 test('explains a setup problem', { skip }, async () => {

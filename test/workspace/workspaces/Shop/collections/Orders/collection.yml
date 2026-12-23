@@ -4,8 +4,8 @@ collection:
   workspaceId: ws-shop
   name: Orders
   filesystemName: Orders
-  requestOrder:
-    - req-refund-order
-    - req-get-order
   defaults:
     settings: {}
+requestOrder:
+  - req-refund-order
+  - req-get-order

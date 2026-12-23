@@ -3,6 +3,6 @@ workspace:
   id: ws-shop
   name: Shop
   filesystemName: Shop
-  collectionOrder:
-    - col-catalog
-    - col-orders
+collectionOrder:
+  - col-catalog
+  - col-orders

@@ -4,8 +4,8 @@ collection:
   workspaceId: ws-shop
   name: Catalog
   filesystemName: Catalog
-  requestOrder:
-    - req-health
-    - req-products
   defaults:
     settings: {}
+requestOrder:
+  - req-health
+  - req-products
