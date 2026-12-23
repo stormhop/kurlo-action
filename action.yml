@@ -1,0 +1,48 @@
+name: Kurlo API tests
+description: Run Kurlo collections in CI, with a job summary, annotations on the failed request files and an optional pull request comment.
+author: Kurlo
+branding:
+  icon: send
+  color: blue
+inputs:
+  workspace:
+    description: Folder that contains kurlo.yml.
+    default: .
+  environment:
+    description: Environment to resolve variables from.
+  collection:
+    description: Only run this collection, by name.
+  folder:
+    description: Only run this folder path, such as Orders/Refunds.
+  vars:
+    description: Variables that override the environment, one KEY=VALUE per line.
+  secrets:
+    description: Like vars, but the values are masked in the log, the summary, the comment and the reports.
+  data:
+    description: CSV or JSON data file. Each row is one iteration.
+  fail-fast:
+    description: Stop at the first failed request.
+    default: "false"
+  args:
+    description: Other flags of kurlo run, such as --timeout 10000 --allow-send-request.
+  comment:
+    description: Post the result as one pull request comment and update it on every run. Needs the pull-requests write permission.
+    default: "false"
+  token:
+    description: Token for the pull request comment.
+    default: ${{ github.token }}
+  version:
+    description: Version of @kurlo/cli to run.
+    default: 3.4.0
+outputs:
+  passed:
+    description: Number of requests that passed.
+  failed:
+    description: Number of requests that failed.
+  json-report:
+    description: Path of the JSON report.
+  junit-report:
+    description: Path of the JUnit report.
+runs:
+  using: node24
+  main: src/main.mjs

@@ -1,0 +1,12 @@
+{
+  "name": "kurlo-action",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=60000 \"test/*.test.mjs\""
+  }
+}

@@ -1,0 +1,20 @@
+version: 1
+request:
+  id: req-wrong
+  name: Wrong
+  filesystemName: GET-2-wrong
+  requestType: http
+  isDraft: false
+  collectionId: col-broken
+  collection: Broken
+  folderPath: []
+  method: GET
+  url: "{{baseUrl}}/health?key={{accessKey}}"
+  auth:
+    type: none
+  bodyType: none
+  bodyContent: ""
+  testScriptJs: |
+    console.log("::warning::printed by a script")
+    pm.test("has | an @order", () => pm.expect(pm.request.url).to.include("<nothing>"))
+  settings: {}

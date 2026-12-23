@@ -1,0 +1,19 @@
+version: 1
+request:
+  id: req-health
+  name: Health
+  filesystemName: GET-1-health
+  requestType: http
+  isDraft: false
+  collectionId: col-healthy
+  collection: Healthy
+  folderPath: []
+  method: GET
+  url: "{{baseUrl}}/health"
+  auth:
+    type: none
+  bodyType: none
+  bodyContent: ""
+  testScriptJs: |
+    pm.test("is up", () => pm.response.to.have.status(200))
+  settings: {}

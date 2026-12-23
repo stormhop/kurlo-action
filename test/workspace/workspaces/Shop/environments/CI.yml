@@ -1,0 +1,11 @@
+version: 1
+environment:
+  id: env-ci
+  workspaceId: ws-shop
+  name: CI
+  filesystemName: CI
+  values:
+    - id: 1
+      enabled: true
+      key: baseUrl
+      value: http://127.0.0.1:4010

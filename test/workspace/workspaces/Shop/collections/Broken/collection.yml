@@ -1,0 +1,11 @@
+version: 1
+collection:
+  id: col-broken
+  workspaceId: ws-shop
+  name: Broken
+  filesystemName: Broken
+  requestOrder:
+    - req-crash
+    - req-wrong
+  defaults:
+    settings: {}

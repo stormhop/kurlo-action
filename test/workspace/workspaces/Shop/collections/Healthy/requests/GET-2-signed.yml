@@ -1,0 +1,19 @@
+version: 1
+request:
+  id: req-signed
+  name: Signed
+  filesystemName: GET-2-signed
+  requestType: http
+  isDraft: false
+  collectionId: col-healthy
+  collection: Healthy
+  folderPath: []
+  method: GET
+  url: "{{baseUrl}}/signed?key={{accessKey}}"
+  auth:
+    type: none
+  bodyType: none
+  bodyContent: ""
+  testScriptJs: |
+    pm.test("accepts the key", () => pm.response.to.have.status(200))
+  settings: {}

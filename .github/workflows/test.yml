@@ -1,0 +1,68 @@
+name: Test
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: stormhop/kurlo
+          path: kurlo
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: kurlo/apps/desktop/go.mod
+          cache-dependency-path: kurlo/apps/desktop/go.sum
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Build the CLI
+        run: |
+          binary="$RUNNER_TEMP/kurlo$(go env GOEXE)"
+          (cd kurlo/apps/desktop && CGO_ENABLED=0 go build -o "$binary" ./cmd/kurlo)
+          node -p '"KURLO_CLI=" + process.argv[1]' "$binary" >> "$GITHUB_ENV"
+      - name: Unit and end-to-end tests
+        run: npm test
+      - name: Start the test API
+        run: |
+          node test/server.mjs > /dev/null 2>&1 &
+          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4010/health
+      - name: Run the action
+        id: healthy
+        uses: ./
+        with:
+          workspace: test/workspace
+          environment: CI
+          collection: Healthy
+          secrets: |
+            accessKey=k3y/with&odd "chars"
+      - name: Run the action on a broken API
+        id: broken
+        continue-on-error: true
+        uses: ./
+        with:
+          workspace: test/workspace
+          environment: CI
+          collection: Broken
+      - name: Check the outcomes
+        env:
+          PASSED: ${{ steps.healthy.outputs.passed }}
+          FAILED: ${{ steps.broken.outputs.failed }}
+          OUTCOME: ${{ steps.broken.outcome }}
+        run: test "$PASSED" = 2 && test "$FAILED" = 2 && test "$OUTCOME" = failure

@@ -1,0 +1,11 @@
+version: 1
+collection:
+  id: col-healthy
+  workspaceId: ws-shop
+  name: Healthy
+  filesystemName: Healthy
+  requestOrder:
+    - req-health
+    - req-signed
+  defaults:
+    settings: {}

@@ -1,0 +1,8 @@
+version: 1
+workspace:
+  id: ws-shop
+  name: Shop
+  filesystemName: Shop
+  collectionOrder:
+    - col-healthy
+    - col-broken
